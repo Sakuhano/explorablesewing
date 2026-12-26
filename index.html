@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sewing machine explorable</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    HOW TO FILL THIS IN
+    Every element with class="slot" is a blank for your own words.
+    Replace the text inside it, then delete the "slot" class so the dashed box goes away.
+    Every <svg class="stand-in"> is a plain-shape placeholder for your own drawing.
+  -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <nav aria-label="Parts">
+      <a href="#stitch">1. Stitch</a>
+      <a href="#tension">2. Tension</a>
+      <a href="#settings">3. Settings</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <h1 class="slot">[Your title]</h1>
+      <p class="slot">[Your opening: 1 or 2 sentences]</p>
+    </section>
+
+    <!-- PART 1: two threads make a stitch -->
+    <section class="part" id="stitch" aria-labelledby="stitch-title">
+      <div class="words">
+        <h2 class="slot" id="stitch-title">[Part 1 title: the stitch]</h2>
+        <p class="slot tall">[Your words: what to try, and what to look for]</p>
+      </div>
+      <figure class="demo">
+        <svg class="stand-in" viewBox="0 0 640 400" role="img" aria-label="Placeholder shapes for the needle, fabric, hook and bobbin">
+          <rect id="needle" x="312" y="50" width="16" height="130"/>
+          <text x="345" y="110">needle</text>
+          <rect id="fabric" x="80" y="200" width="480" height="20"/>
+          <text x="80" y="190">fabric</text>
+          <circle id="hook" cx="320" cy="310" r="78"/>
+          <text x="412" y="316">hook</text>
+          <circle id="bobbin" cx="320" cy="310" r="50"/>
+          <text x="320" y="316" text-anchor="middle">bobbin</text>
+        </svg>
+        <div class="controls">
+          <label for="wheel">Handwheel</label>
+          <input id="wheel" type="range" min="0" max="360" value="0" data-unit="°">
+          <output for="wheel"></output>
+        </div>
+      </figure>
+      <p class="slot after">[Your words: what just happened]</p>
+    </section>
+
+    <!-- PART 2: thread tension -->
+    <section class="part" id="tension" aria-labelledby="tension-title">
+      <div class="words">
+        <h2 class="slot" id="tension-title">[Part 2 title: tension]</h2>
+        <p class="slot tall">[Your words: what to try, and what to look for]</p>
+      </div>
+      <figure class="demo">
+        <svg class="stand-in" viewBox="0 0 640 400" role="img" aria-label="Placeholder shapes for the top thread, fabric and bobbin thread">
+          <text x="80" y="125">top thread</text>
+          <rect id="top-thread" x="80" y="138" width="480" height="6"/>
+          <rect x="80" y="160" width="480" height="70"/>
+          <text x="320" y="200" text-anchor="middle">fabric, seen from the side</text>
+          <rect id="bobbin-thread" x="80" y="246" width="480" height="6"/>
+          <text x="80" y="278">bobbin thread</text>
+        </svg>
+        <div class="controls">
+          <label for="top-tension">Top tension</label>
+          <input id="top-tension" type="range" min="0" max="9" step="0.5" value="4.5">
+          <output for="top-tension"></output>
+        </div>
+      </figure>
+      <p class="slot after">[Your words: what just happened]</p>
+    </section>
+
+    <!-- PART 3: stitch length and width, sew your own line -->
+    <section class="part" id="settings" aria-labelledby="settings-title">
+      <div class="words">
+        <h2 class="slot" id="settings-title">[Part 3 title: length and width]</h2>
+        <p class="slot tall">[Your words: what to try, and what to look for]</p>
+      </div>
+      <figure class="demo">
+        <svg class="stand-in" viewBox="0 0 640 400" role="img" aria-label="Placeholder rectangle for the fabric to sew on">
+          <rect id="sewing-area" x="50" y="50" width="540" height="300"/>
+          <text x="320" y="205" text-anchor="middle">fabric to sew on</text>
+        </svg>
+        <div class="controls">
+          <label for="length">Stitch length</label>
+          <input id="length" type="range" min="0.5" max="5" step="0.5" value="2.5" data-unit=" mm">
+          <output for="length"></output>
+          <label for="width">Stitch width</label>
+          <input id="width" type="range" min="0" max="5" step="0.5" value="0" data-unit=" mm">
+          <output for="width"></output>
+        </div>
+      </figure>
+      <p class="slot after">[Your words: what just happened]</p>
+    </section>
+
+    <section class="ending">
+      <h2 class="slot">[Ending title]</h2>
+      <p class="slot">[Your closing words]</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="slot">[Your name, sources and credits]</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

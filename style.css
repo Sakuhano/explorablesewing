@@ -1,0 +1,84 @@
+:root {
+  --bg: #f7f8f8;
+  --panel: #ffffff;
+  --ink: #1d2529;
+  --muted: #5a666c;
+  --line: #aab4b9;
+  --accent: #1f5fa8;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.125rem/1.6 system-ui, sans-serif;
+}
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; background: var(--panel); padding: .5rem; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+nav { display: flex; gap: 1.5rem; max-width: 72rem; margin: auto; padding: 0 1.25rem; }
+nav a { padding: .7rem 0; color: var(--ink); text-decoration: none; font-size: 1rem; white-space: nowrap; }
+nav a:hover { color: var(--accent); text-decoration: underline; }
+
+main, footer { max-width: 72rem; margin: auto; padding: 0 1.25rem; }
+h1, h2 { line-height: 1.15; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.75rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+p { margin: 0; }
+
+.intro, .ending { max-width: 44rem; padding: 5rem 0; }
+
+/* Each part: words on the left, demo on the right */
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem 2.5rem;
+  padding: 4rem 0;
+  border-top: 1px solid var(--line);
+}
+.after { grid-column: 2; }
+
+.demo { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.demo svg { display: block; width: 100%; height: auto; }
+
+.controls {
+  display: grid;
+  grid-template-columns: auto 1fr 4.5rem;
+  gap: .75rem 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.controls input { width: 100%; min-height: 2rem; accent-color: var(--accent); }
+.controls output { text-align: right; font-variant-numeric: tabular-nums; }
+
+footer { padding-block: 2rem 4rem; border-top: 1px solid var(--line); }
+
+/* Blanks: delete these rules once every slot and drawing is replaced */
+.slot { border: 2px dashed var(--line); border-radius: 4px; padding: .6rem .8rem; color: var(--muted); }
+.slot.tall { min-height: 11rem; }
+.stand-in rect, .stand-in circle { fill: #e6eaec; stroke: var(--muted); stroke-width: 2; }
+.stand-in text { fill: var(--ink); font-size: 18px; }
+
+@media (max-width: 760px) {
+  .part { grid-template-columns: minmax(0, 1fr); padding: 3rem 0; }
+  .after { grid-column: 1; }
+  .slot.tall { min-height: 7rem; }
+  .intro, .ending { padding: 3rem 0; }
+  .stand-in text { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
